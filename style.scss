@@ -1,0 +1,164 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;') */
+
+/* VARIABLES */
+$bg-gradient: linear-gradient(135deg, #8360c3, #2ebf91);
+$black: #000;
+$white: #fff;
+$gray-light: #b2b2b2;
+$gray-text: #a2a2a2;
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BODY */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: $bg-gradient;
+}
+
+/* WRAPPER */
+.wrapper {
+  width: 780px;
+  padding: 35px 40px;
+  background: $black;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  /* HEADER */
+  header {
+    color: $gray-light;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    span {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    .column {
+      display: flex;
+      align-items: center;
+
+      span {
+        font-weight: 500;
+        margin-right: 15px;
+        font-size: 1.19rem;
+      }
+    }
+  }
+}
+
+/* VOLUME SLIDER */
+.volume-slider {
+  input {
+    accent-color: $white;
+  }
+}
+
+/* SWITCH */
+.switch {
+  position: relative;
+  width: 90px;
+  height: 34px;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .slider {
+      background: $black;
+
+      &::before {
+        transform: translateX(calc(90px - 26px - 8px));
+      }
+    }
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #1f1f1f;
+    border-radius: 40px;
+    transition: 0.3s;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      top: 4px;
+      background: $white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+  }
+}
+
+/* PIANO KEYS */
+.piano-keys {
+  display: flex;
+  margin-top: 40px;
+
+  .key {
+    list-style: none;
+    user-select: none;
+    position: relative;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: $gray-text;
+
+    span {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      font-size: 1.3rem;
+      text-align: center;
+    }
+  }
+
+  /* WHITE KEYS */
+  .white {
+    width: 70px;
+    height: 230px;
+    border-radius: 8px;
+    background: linear-gradient(#fff 96%, #eee 4%);
+    border: 1px solid $black;
+
+    &:active {
+      box-shadow: inset -5px 5px 20px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(to bottom, #fff 0%, #eee 4%);
+    }
+  }
+
+  /* BLACK KEYS */
+  .black {
+    width: 44px;
+    height: 140px;
+    margin: 0 -22px;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(#333, #000);
+    z-index: 2;
+
+    &:active {
+      box-shadow: inset -5px 5px 20px rgba(225, 225, 225, 0.1);
+      background: linear-gradient(to bottom, #000, #434343);
+    }
+  }
+}

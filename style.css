@@ -1,5 +1,6 @@
 /* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;') */
-
+/* VARIABLES */
+/* RESET */
 * {
   margin: 0;
   padding: 0;
@@ -7,49 +8,43 @@
   font-family: "Poppins", sans-serif;
 }
 
+/* BODY */
 body {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
   background: linear-gradient(135deg, #8360c3, #2ebf91);
-
 }
 
+/* WRAPPER */
 .wrapper {
   width: 780px;
-  border-radius: 20px;
   padding: 35px 40px;
-  background: black;
-    border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  background: #000;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  /* HEADER */
 }
-
-/* HEADER */
 .wrapper header {
   color: #b2b2b2;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-
-header h2 {
+.wrapper header h2 {
   font-size: 16px;
   font-weight: 600;
 }
-
-header span {
+.wrapper header span {
   font-size: 13px;
   opacity: 0.7;
 }
-
-
-header .column {
+.wrapper header .column {
   display: flex;
-  align-items: center; /* FIXED cneter -> center */
+  align-items: center;
 }
-
-header .column span {
+.wrapper header .column span {
   font-weight: 500;
   margin-right: 15px;
   font-size: 1.19rem;
@@ -60,60 +55,24 @@ header .column span {
   accent-color: #fff;
 }
 
-/* KEYS CHECKBOX */
-.keys-checkbox input {
-  width: 30px;
-  height: 30px;
-  appearance: none;
-  cursor: pointer;
-  border-radius: 30px;
-  background: #4b4b4b;
-  position: relative;
-}
-
-.keys-checkbox input::before {
-  content: '';
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 22px;
-  top: 4px;
-  left: 4px;
-  background: #fff;
-  transition: 0.3s;
-}
-
-/* PIANO KEYS */
-.piano-keys {
-  display: flex;
-  margin-top: 40px;
-}
-
-.piano-keys .key {
-  list-style: none;
-  color: #a2a2a2;
-  user-select: none;
-  position: relative;
-}
-
-/* BLACK KEYS (basic base, no colour change) */
-.piano-keys .black {
-  height: 140px;
-  width: 40px;
-}
+/* SWITCH */
 .switch {
   position: relative;
   width: 90px;
   height: 34px;
 }
-
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
-
-.slider {
+.switch input:checked + .slider {
+  background: #000;
+}
+.switch input:checked + .slider::before {
+  transform: translateX(56px);
+}
+.switch .slider {
   position: absolute;
   inset: 0;
   background: #1f1f1f;
@@ -121,76 +80,62 @@ header .column span {
   transition: 0.3s;
   overflow: hidden;
 }
-
-.slider::before {
+.switch .slider::before {
   content: "";
   position: absolute;
   height: 26px;
   width: 26px;
   left: 4px;
   top: 4px;
-  background: #ffffff;
+  background: #fff;
   border-radius: 50%;
-  box-shadow: none;
-  border: none;
   transition: 0.3s;
 }
 
-.switch input:checked + .slider {
-  background: #000000;
-}
-
-.switch input:checked + .slider::before {
-  transform: translateX(calc(90px - 26px - 8px));
-}
+/* PIANO KEYS */
 .piano-keys {
   display: flex;
   margin-top: 40px;
+  /* WHITE KEYS */
+  /* BLACK KEYS */
 }
-
 .piano-keys .key {
   list-style: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   position: relative;
   text-transform: uppercase;
-  cursor:pointer;
-   position:relative;
-   user-select: none;
-  
+  cursor: pointer;
+  color: #a2a2a2;
 }
-
-/* WHITE KEYS */
+.piano-keys .key span {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  font-size: 1.3rem;
+  text-align: center;
+}
 .piano-keys .white {
   width: 70px;
   height: 230px;
   border-radius: 8px;
   background: linear-gradient(#fff 96%, #eee 4%);
-  border:1px solid #000;;
+  border: 1px solid #000;
 }
-.piano-keys .white:active{
-  box-shadow:inset -5px 5px 20px rgba(0,0,0,0.2);
-background: linear-gradient( to bottom,#fff 0%, #eee 4%);
+.piano-keys .white:active {
+  box-shadow: inset -5px 5px 20px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(to bottom, #fff 0%, #eee 4%);
 }
-/* BLACK KEYS */
 .piano-keys .black {
   width: 44px;
   height: 140px;
-  margin: 0 -22px 0 -22px;
-  border-radius: 0 0 5px 5px;;
+  margin: 0 -22px;
+  border-radius: 0 0 5px 5px;
   background: linear-gradient(#333, #000);
-  z-index:2;
+  z-index: 2;
 }
-.piano-keys .black:active{
-  box-shadow:inset -5px 5px 20px rgba(225,225,225,0.1);
-background: linear-gradient( to bottom,#000, #434343);
-}
-
-.piano-keys span{
-  position:absolute;
-  bottom:20px;
-  width:100%;
-  font-size:1.3rem;
-  text-align:center;
-
-
-}
+.piano-keys .black:active {
+  box-shadow: inset -5px 5px 20px rgba(225, 225, 225, 0.1);
+  background: linear-gradient(to bottom, #000, #434343);
+}/*# sourceMappingURL=style.css.map */
