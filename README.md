@@ -26,3 +26,11 @@ Users can play piano notes by clicking keys, enjoy smooth animations, and experi
 
 ## 📂 Project Structure
 
+Virtual-Playable-Piano/
+│
+├── Audios/ # Piano sound files (.mp3)
+├── index.html # Main HTML file
+├── style.scss # SCSS source file
+├── style.css # Compiled CSS
+├── script.js # JavaScript logic
+└── README.md # Project documentation
